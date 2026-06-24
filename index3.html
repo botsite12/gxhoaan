@@ -1,0 +1,950 @@
+```html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Giáo Xứ Hòa An thử 2</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+```html
+<!-- LOADING SCREEN -->
+<div id="loader">
+    <div class="logo"><img src="/images/church1.jpg" alt="logo"></div>
+    <div class="loader-text">GIÁO XỨ HÒA AN</div>
+</div>
+
+<!-- CURSOR GLOW -->
+<div id="cursor"></div>
+
+<!-- CANVAS SAO -->
+<canvas id="stars"></canvas>
+
+<style>
+
+/* LOADING */
+
+#loader{
+position:fixed;
+inset:0;
+background:#050b16;
+z-index:99999;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+transition:1s;
+}
+
+.loader-logo{
+font-size:90px;
+color:#ffd76b;
+animation:pulse 2s infinite;
+
+}
+
+.loader-text{
+margin-top:20px;
+font-size:25px;
+font-weight:700;
+letter-spacing:3px;
+}
+
+@keyframes pulse{
+0%{transform:scale(1)}
+50%{transform:scale(1.2)}
+100%{transform:scale(1)}
+}
+
+/* SAO */
+
+#stars{
+position:fixed;
+inset:0;
+z-index:-1;
+}
+
+/* CURSOR */
+
+#cursor{
+position:fixed;
+width:25px;
+height:25px;
+border-radius:50%;
+background:rgba(255,215,107,.4);
+pointer-events:none;
+transform:translate(-50%,-50%);
+backdrop-filter:blur(5px);
+box-shadow:
+0 0 20px #ffd76b,
+0 0 40px #ffd76b;
+z-index:999999;
+}
+
+/* GLASS CARD */
+
+.glass{
+background:rgba(255,255,255,.05)!important;
+backdrop-filter:blur(25px)!important;
+border:1px solid rgba(255,255,255,.1)!important;
+box-shadow:
+0 10px 40px rgba(0,0,0,.3),
+inset 0 0 20px rgba(255,255,255,.05);
+}
+
+/* HOVER CARD */
+
+.info-card,
+.mass-card,
+.hero-stats div{
+transition:.4s!important;
+}
+
+.info-card:hover,
+.mass-card:hover,
+.hero-stats div:hover{
+
+transform:
+translateY(-10px)
+scale(1.03);
+
+box-shadow:
+0 20px 50px rgba(255,215,107,.2);
+
+}
+
+/* GOLD TEXT */
+
+h1,h2,h3{
+text-shadow:
+0 0 10px rgba(255,215,107,.2);
+}
+
+/* GALLERY */
+
+.gallery img{
+
+transition:.5s!important;
+
+}
+
+.gallery img:hover{
+
+transform:
+scale(1.08)
+rotate(1deg);
+
+box-shadow:
+0 20px 50px rgba(0,0,0,.5);
+
+}
+
+/* SCROLL BAR */
+
+::-webkit-scrollbar{
+width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+background:#ffd76b;
+border-radius:999px;
+}
+
+</style>
+
+<script>
+
+/* LOADING */
+
+window.addEventListener("load",()=>{
+
+setTimeout(()=>{
+
+document.getElementById("loader").style.opacity="0";
+
+setTimeout(()=>{
+
+document.getElementById("loader").remove();
+
+},1000);
+
+},1800);
+
+});
+
+/* CURSOR */
+
+const cursor=document.getElementById("cursor");
+
+document.addEventListener("mousemove",e=>{
+
+cursor.style.left=e.clientX+"px";
+cursor.style.top=e.clientY+"px";
+
+});
+
+/* SAO */
+
+const canvas=document.getElementById("stars");
+
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let stars=[];
+
+for(let i=0;i<200;i++){
+
+stars.push({
+
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2,
+s:Math.random()*1
+
+});
+
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="white";
+
+stars.forEach(star=>{
+
+ctx.beginPath();
+
+ctx.arc(
+star.x,
+star.y,
+star.r,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+star.y+=star.s;
+
+if(star.y>canvas.height){
+
+star.y=0;
+
+}
+
+});
+
+requestAnimationFrame(animate);
+
+}
+
+animate();
+
+/* COUNTER */
+
+const counters=document.querySelectorAll("h3");
+
+counters.forEach(counter=>{
+
+const target=parseInt(counter.innerText);
+
+if(!isNaN(target)){
+
+let count=0;
+
+const speed=target/100;
+
+const update=()=>{
+
+count+=speed;
+
+if(count<target){
+
+counter.innerText=Math.floor(count);
+
+requestAnimationFrame(update);
+
+}else{
+
+counter.innerText=target;
+
+}
+
+};
+
+update();
+
+}
+
+});
+
+/* SCROLL EFFECT */
+
+const observer=new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.animate([
+
+{
+opacity:0,
+transform:"translateY(50px)"
+},
+
+{
+opacity:1,
+transform:"translateY(0)"
+}
+
+],{
+
+duration:900,
+fill:"forwards"
+
+});
+
+}
+
+});
+
+});
+
+document.querySelectorAll("section").forEach(sec=>{
+
+observer.observe(sec);
+
+});
+
+</script>
+```
+
+<div class="stars"></div>
+```
+```html
+
+<header>
+
+<div class="nav">
+
+<a href="#" class="logo">
+<img src="images/church1.jpg">
+<span>GX HÒA AN</span>
+</a>
+
+<div class="menu">
+<a href="#gioithieu">Giới thiệu</a>
+<a href="#lichsu">Lược sử</a>
+<a href="#giole">Giờ lễ</a>
+<a href="#hoidoan">Hội đoàn</a>
+<a href="#hinhanh">Hình ảnh</a>
+<a href="#lienhe">Liên hệ</a>
+<a href="./index.html">trang chủ</a>
+</div>
+
+</div>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>GIÁO XỨ HÒA AN</h1>
+
+<p>
+Thôn Lò Nồi – Xã Phúc Hòa – Tỉnh Bắc Ninh
+</p>
+
+<a href="#gioithieu" class="hero-btn">
+Khám phá giáo xứ
+</a>
+
+<div class="hero-stats">
+
+<div class="stat">
+<h3>820</h3>
+<p>Giáo dân</p>
+</div>
+
+<div class="stat">
+<h3>182</h3>
+<p>Hộ gia đình</p>
+</div>
+
+<div class="stat">
+<h3>2025</h3>
+<p>Khánh thành</p>
+</div>
+
+<div class="stat">
+<h3>Bắc Ninh</h3>
+<p>Giáo phận</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- GIỚI THIỆU -->
+
+<section id="gioithieu">
+
+<div class="container glass">
+
+<div class="title">
+<h2>Giới Thiệu Giáo Xứ</h2>
+</div>
+
+<div style="
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+align-items:center;
+">
+
+<img
+src="images/church1.jpg"
+style="
+width:100%;
+border-radius:25px;
+box-shadow:0 15px 40px rgba(0,0,0,.4);
+">
+
+<div>
+
+<p style="line-height:2">
+Giáo xứ Hòa An thuộc Giáo phận Bắc Ninh,
+tọa lạc tại thôn Lò Nồi, xã Phúc Hòa.
+</p>
+
+<br>
+
+<p style="line-height:2">
+Bổn mạng của giáo xứ là
+<strong>Thánh Giuse Thợ</strong>.
+</p>
+
+<br>
+
+<p style="line-height:2">
+Hiện nay giáo xứ do
+<strong>Cha Gioan Lê Quang Vinh</strong>
+coi sóc mục vụ.
+</p>
+
+<br>
+
+<p style="line-height:2">
+Cộng đoàn có khoảng
+<strong>820 giáo dân</strong>
+thuộc
+<strong>182 hộ gia đình</strong>.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- LỊCH SỬ -->
+
+<section id="lichsu">
+
+<div class="container glass">
+
+<div class="title">
+<h2>Lược Sử Hình Thành</h2>
+</div>
+
+<div style="
+max-width:900px;
+margin:auto;
+border-left:4px solid #ffd76b;
+padding-left:30px;
+">
+
+<div style="
+margin-bottom:25px;
+background:rgba(255,255,255,.05);
+padding:20px;
+border-radius:20px;
+">
+
+<h3 style="color:#ffd76b">1973</h3>
+
+<p>
+Giáo xứ Hòa An được hình thành và phát triển
+cộng đoàn đức tin.
+</p>
+
+</div>
+
+<div style="
+margin-bottom:25px;
+background:rgba(255,255,255,.05);
+padding:20px;
+border-radius:20px;
+">
+
+<h3 style="color:#ffd76b">2003</h3>
+
+<p>
+Nhà thờ ban đầu còn đơn sơ và thô sơ.
+</p>
+
+</div>
+
+<div style="
+margin-bottom:25px;
+background:rgba(255,255,255,.05);
+padding:20px;
+border-radius:20px;
+">
+
+<h3 style="color:#ffd76b">2012</h3>
+
+<p>
+Cha Ngô Xuân Tin về sửa chữa
+và mở rộng nhà thờ.
+</p>
+
+</div>
+
+<div style="
+margin-bottom:25px;
+background:rgba(255,255,255,.05);
+padding:20px;
+border-radius:20px;
+">
+
+<h3 style="color:#ffd76b">Đầu năm 2022</h3>
+
+<p>
+Tiếp tục xây dựng và nâng cấp
+cơ sở vật chất giáo xứ.
+</p>
+
+</div>
+
+<div style="
+margin-bottom:25px;
+background:rgba(255,255,255,.05);
+padding:20px;
+border-radius:20px;
+">
+
+<h3 style="color:#ffd76b">08/12/2022</h3>
+
+<p>
+Cha Gioan Lê Quang Vinh
+tiếp tục công trình xây dựng.
+</p>
+
+</div>
+
+<div style="
+background:linear-gradient(
+135deg,
+rgba(255,183,3,.25),
+rgba(255,215,107,.15)
+);
+padding:25px;
+border-radius:20px;
+">
+
+<h3 style="color:#ffd76b">
+Tháng 11/2025
+</h3>
+
+<p>
+Khánh thành ngôi thánh đường mới,
+khang trang và hiện đại.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- GIỜ LỄ -->
+
+<section id="giole">
+
+<div class="container glass">
+
+<div class="title">
+<h2>Giờ Thánh Lễ</h2>
+</div>
+
+<div style="
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+">
+
+<div style="
+background:rgba(255,255,255,.05);
+padding:25px;
+border-radius:20px;
+text-align:center;
+">
+
+<h3 style="color:#ffd76b">
+Ngày Thường
+</h3>
+
+<p>
+19:00 - 19:30
+</p>
+
+</div>
+
+<div style="
+background:rgba(255,255,255,.05);
+padding:25px;
+border-radius:20px;
+text-align:center;
+">
+
+<h3 style="color:#ffd76b">
+Chúa Nhật Sáng
+</h3>
+
+<p>
+07:00 - 08:00
+</p>
+
+</div>
+
+<div style="
+background:rgba(255,255,255,.05);
+padding:25px;
+border-radius:20px;
+text-align:center;
+">
+
+<h3 style="color:#ffd76b">
+Chúa Nhật Tối
+</h3>
+
+<p>
+19:00 - 19:30
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- HỘI ĐOÀN -->
+
+<section id="hoidoan">
+
+<div class="container glass">
+
+<div class="title">
+<h2>Hội Đoàn Giáo Xứ</h2>
+</div>
+
+<div style="
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+">
+
+<div class="card">
+<h3>✝ Hội Đa Minh</h3>
+<p>Sinh hoạt đạo đức và phục vụ giáo xứ.</p>
+</div>
+
+<div class="card">
+<h3>🎵 Ca Đoàn</h3>
+<p>Phục vụ các Thánh lễ và phụng vụ.</p>
+</div>
+
+<div class="card">
+<h3>🔥 Giới Trẻ</h3>
+<p>Đồng hành cùng người trẻ trong đức tin.</p>
+</div>
+
+<div class="card">
+<h3>👦 TNTT</h3>
+<p>Giáo dục đức tin cho thiếu nhi.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- THƯ VIỆN ẢNH -->
+
+<section id="hinhanh">
+
+<div class="container glass">
+
+<div class="title">
+<h2>Thư Viện Ảnh</h2>
+</div>
+
+<div style="
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+">
+
+<img src="images/church1.jpg"
+style="
+width:100%;
+height:260px;
+object-fit:cover;
+border-radius:20px;
+cursor:pointer;
+transition:.4s;
+">
+
+<img src="images/church2.jpg"
+style="
+width:100%;
+height:260px;
+object-fit:cover;
+border-radius:20px;
+cursor:pointer;
+transition:.4s;
+">
+
+<img src="images/church3.webp"
+style="
+width:100%;
+height:260px;
+object-fit:cover;
+border-radius:20px;
+cursor:pointer;
+transition:.4s;
+">
+
+<img src="images/church4.jpg"
+style="
+width:100%;
+height:260px;
+object-fit:cover;
+border-radius:20px;
+cursor:pointer;
+transition:.4s;
+">
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FACEBOOK -->
+
+<section id="lienhe">
+
+<div class="container glass">
+
+<div class="title">
+<h2>Liên Hệ</h2>
+</div>
+
+<div style="text-align:center">
+
+<a
+href="https://www.facebook.com/GxHoaAn"
+target="_blank"
+style="
+display:inline-block;
+padding:15px 25px;
+background:#1877f2;
+color:white;
+text-decoration:none;
+border-radius:999px;
+font-weight:700;
+"
+>
+
+📘 Facebook Giáo Xứ
+
+</a>
+
+</div>
+
+<br><br>
+
+<!-- MAP -->
+
+<iframe
+src="https://maps.google.com/maps?q=Lo%20Noi%20Phuc%20Hoa%20Bac%20Ninh&t=&z=15&ie=UTF8&iwloc=&output=embed"
+style="
+width:100%;
+height:450px;
+border:none;
+border-radius:25px;
+">
+</iframe>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer style="
+padding:50px 20px;
+text-align:center;
+border-top:1px solid rgba(255,255,255,.1);
+">
+
+<h2 style="color:#ffd76b">
+GIÁO XỨ HÒA AN
+</h2>
+
+<br>
+
+<p>
+Thôn Lò Nồi - Xã Phúc Hòa - Tỉnh Bắc Ninh
+</p>
+
+<br>
+
+<p>
+© 2026 gxhoaan.vn
+</p>
+
+</footer>
+
+<!-- NÚT LÊN ĐẦU TRANG -->
+
+<a
+href="#"
+id="topBtn"
+style="
+position:fixed;
+right:20px;
+bottom:20px;
+width:55px;
+height:55px;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#ffd76b;
+color:black;
+font-size:24px;
+font-weight:bold;
+border-radius:50%;
+text-decoration:none;
+box-shadow:0 0 20px rgba(255,215,107,.5);
+z-index:999;
+"
+>
+
+↑
+
+</a>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// hiệu ứng hiện ra khi cuộn
+for(let i=0;i<stars.length;i++){
+
+for(let j=i;j<stars.length;j++){
+
+let dx=stars[i].x-stars[j].x;
+let dy=stars[i].y-stars[j].y;
+
+let dist=Math.sqrt(dx*dx+dy*dy);
+
+if(dist<120){
+
+ctx.strokeStyle=
+"rgba(255,255,255,.05)";
+
+ctx.beginPath();
+
+ctx.moveTo(stars[i].x,stars[i].y);
+
+ctx.lineTo(stars[j].x,stars[j].y);
+
+ctx.stroke();
+
+}
+
+}
+
+}
+const observer = new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.style.opacity="1";
+entry.target.style.transform="translateY(0)";
+
+}
+
+});
+
+});
+
+document.querySelectorAll("section").forEach(sec=>{
+
+sec.style.opacity="0";
+sec.style.transform="translateY(60px)";
+sec.style.transition="1s";
+
+observer.observe(sec);
+
+});
+
+// nút lên đầu trang
+
+window.addEventListener("scroll",()=>{
+
+if(window.scrollY > 500){
+
+topBtn.style.display="flex";
+
+}else{
+
+topBtn.style.display="none";
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
+
+```

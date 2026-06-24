@@ -1,0 +1,683 @@
+<!-- =========================
+GXHOAAN.VN - PHIÊN BẢN NÂNG CẤP
+Giữ nguyên ảnh trong thư mục images/
+========================== -->
+
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Giáo xứ Hòa An | thử 1</title>
+
+<meta name="description" content="Website Giáo xứ Hòa An - Giáo phận Bắc Ninh">
+<meta name="keywords" content="Giáo xứ Hòa An, Hòa An, Giáo phận Bắc Ninh, Công giáo Bắc Ninh">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--bg:#08111f;
+--card:rgba(255,255,255,.07);
+--border:rgba(255,255,255,.12);
+--gold:#D4AF37;
+--text:#eef4ff;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:linear-gradient(180deg,#050b16,#0d1727);
+color:var(--text);
+overflow-x:hidden;
+}
+
+section{
+padding:90px 20px;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+}
+
+/* =========================
+HEADER
+========================= */
+
+header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+z-index:999;
+backdrop-filter:blur(16px);
+background:rgba(0,0,0,.35);
+border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.nav{
+max-width:1300px;
+margin:auto;
+padding:15px 20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:12px;
+text-decoration:none;
+color:white;
+font-weight:700;
+}
+
+.logo img{
+width:50px;
+height:50px;
+border-radius:50%;
+object-fit:cover;
+border:2px solid var(--gold);
+box-shadow:0 0 20px rgba(212,175,55,.4);
+transition:1s;
+}
+
+.logo:hover img{
+transform:rotate(360deg);
+}
+
+.nav-right{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+}
+
+.nav-right a{
+color:white;
+text-decoration:none;
+padding:10px 16px;
+border-radius:14px;
+border:1px solid rgba(212,175,55,.25);
+transition:.35s;
+position:relative;
+overflow:hidden;
+}
+
+.nav-right a:hover{
+background:rgba(212,175,55,.08);
+border-color:var(--gold);
+color:var(--gold);
+box-shadow:0 0 15px rgba(212,175,55,.25);
+transform:translateY(-3px);
+}
+
+/* =========================
+HERO
+========================= */
+
+.hero{
+height:100vh;
+background:url("images/church1.jpg") center/cover;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+position:relative;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+inset:0;
+background:rgba(0,0,0,.58);
+}
+
+.hero-content{
+position:relative;
+max-width:900px;
+padding:20px;
+}
+
+.hero h1{
+font-size:60px;
+letter-spacing:2px;
+margin-bottom:15px;
+}
+
+.hero p{
+font-size:18px;
+opacity:.9;
+}
+
+.hero-btn{
+display:inline-block;
+margin-top:25px;
+padding:14px 28px;
+border-radius:999px;
+text-decoration:none;
+color:white;
+background:rgba(255,255,255,.08);
+border:1px solid rgba(255,255,255,.15);
+transition:.3s;
+}
+
+.hero-btn:hover{
+background:rgba(212,175,55,.12);
+color:var(--gold);
+}
+
+.hero-stats{
+margin-top:40px;
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.hero-stats div{
+padding:18px 22px;
+border-radius:18px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(10px);
+border:1px solid rgba(255,255,255,.1);
+min-width:160px;
+}
+
+.hero-stats h3{
+color:var(--gold);
+font-size:28px;
+}
+
+/* =========================
+CARD
+========================= */
+
+.glass{
+position:relative;
+background:var(--card);
+border:1px solid var(--border);
+padding:28px;
+border-radius:24px;
+backdrop-filter:blur(15px);
+overflow:hidden;
+}
+
+.glass:hover{
+border-color:rgba(212,175,55,.4);
+}
+
+.title{
+text-align:center;
+margin-bottom:35px;
+}
+
+.title h2{
+font-size:34px;
+color:var(--gold);
+}
+
+/* =========================
+ABOUT
+========================= */
+
+.about{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px;
+align-items:center;
+}
+
+.about img{
+width:100%;
+border-radius:20px;
+}
+
+.about p{
+line-height:1.9;
+}
+
+/* =========================
+INFO
+========================= */
+
+.info-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:18px;
+}
+
+.info-card{
+padding:20px;
+border-radius:18px;
+background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.08);
+transition:.3s;
+}
+
+.info-card:hover{
+transform:translateY(-5px);
+border-color:var(--gold);
+}
+
+.info-card h3{
+margin-bottom:10px;
+color:var(--gold);
+}
+
+/* =========================
+TIMELINE
+========================= */
+
+.timeline{
+border-left:3px solid var(--gold);
+padding-left:25px;
+}
+
+.timeline .item{
+margin-bottom:25px;
+}
+
+.timeline h3{
+color:var(--gold);
+margin-bottom:5px;
+}
+
+/* =========================
+MASS
+========================= */
+
+.mass{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.mass-card{
+padding:25px;
+text-align:center;
+border-radius:20px;
+background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.08);
+}
+
+.mass-card h3{
+color:var(--gold);
+margin-bottom:10px;
+}
+
+/* =========================
+GALLERY
+========================= */
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:15px;
+}
+
+.gallery img{
+width:100%;
+height:260px;
+object-fit:cover;
+border-radius:18px;
+transition:.4s;
+}
+
+.gallery img:hover{
+transform:scale(1.03);
+}
+
+/* =========================
+FACEBOOK
+========================= */
+
+.facebook{
+text-align:center;
+}
+
+.facebook a{
+display:inline-block;
+padding:15px 25px;
+background:#1877F2;
+color:white;
+text-decoration:none;
+border-radius:999px;
+font-weight:600;
+}
+
+.facebook a:hover{
+transform:translateY(-3px);
+}
+
+/* =========================
+MAP
+========================= */
+
+.map iframe{
+width:100%;
+height:450px;
+border:none;
+border-radius:20px;
+}
+
+/* =========================
+FOOTER
+========================= */
+
+footer{
+padding:40px 20px;
+text-align:center;
+border-top:1px solid rgba(255,255,255,.08);
+margin-top:50px;
+opacity:.8;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:40px;
+}
+
+.about{
+grid-template-columns:1fr;
+}
+
+.nav{
+flex-direction:column;
+gap:15px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<div class="nav">
+
+<a class="logo" href="#">
+<img src="images/church1.jpg" alt="Giáo xứ Hòa An">
+<span>GX HÒA AN</span>
+</a>
+
+<div class="nav-right">
+<a href="#gioithieu">Giới thiệu</a>
+<a href="#lichsu">Lược sử</a>
+<a href="#giole">Giờ lễ</a>
+<a href="#hoidoan">Hội đoàn</a>
+<a href="#hinhanh">Thư viện</a>
+<a href="#lienhe">Liên hệ</a>
+<a href="./index3.html">cao cấp</a>
+</div>
+
+</div>
+</header>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>GIÁO XỨ HÒA AN</h1>
+
+<p>
+Thôn Lò Nồi – Xã Phúc Hòa – Tỉnh Bắc Ninh
+</p>
+
+<a href="#gioithieu" class="hero-btn">
+Khám phá giáo xứ
+</a>
+
+<div class="hero-stats">
+
+<div>
+<h3>820</h3>
+<p>Giáo dân</p>
+</div>
+
+<div>
+<h3>182</h3>
+<p>Hộ gia đình</p>
+</div>
+
+<div>
+<h3>8/11/2025</h3>
+<p>Khánh thành nhà thờ</p>
+</div>
+
+<div>
+<h3>Giáo phận</h3>
+<p>Bắc Ninh</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="gioithieu">
+<div class="container glass">
+
+<div class="title">
+<h2>Giới thiệu Giáo xứ</h2>
+</div>
+
+<div class="about">
+
+<img src="images/church1.jpg" alt="Nhà thờ Giáo xứ Hòa An">
+
+<div>
+
+<p>
+Giáo xứ Hòa An thuộc Giáo phận Bắc Ninh, tọa lạc tại thôn Lò Nồi,
+xã Phúc Hòa, tỉnh Bắc Ninh.
+</p>
+
+<br>
+
+<p>
+Bổn mạng của giáo xứ là Thánh Giuse Thợ.
+Hiện nay giáo xứ do Cha Gioan Lê Quang Vinh coi sóc mục vụ.
+</p>
+
+<br>
+
+<p>
+Theo số liệu tháng 4 năm 2025, giáo xứ có khoảng 820 giáo dân
+thuộc 182 hộ gia đình đang sinh hoạt đức tin.
+</p>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section id="lichsu">
+<div class="container glass">
+
+<div class="title">
+<h2>Lược sử hình thành</h2>
+</div>
+
+<div class="timeline">
+
+<div class="item">
+<h3>1973</h3>
+<p>Giáo xứ Hòa An được hình thành và phát triển cộng đoàn đức tin.</p>
+</div>
+
+<div class="item">
+<h3>2003</h3>
+<p>ban đầu nhà thờ còn thô sơ</p>
+</div>
+
+<div class="item">
+<h3>2012</h3>
+<p>cha Ngô Xuân Tin về sửa lại nhà thờ mở rộng.</p>
+</div>
+
+<div class="item">
+<h3> đầu năm 2022</h3>
+<p>cha Tin bắt đầu làm lại nhà thờ một lần nữa nhưng không lâu.</p>
+</div>
+
+<div class="item">
+<h3>8-12-2022</h3>
+<p>cha lê quang vinh về thay cha Tín tu sửa nhà thờ</p>
+</div>
+
+<div class="hero-btn">
+<h3>Tháng 11/2025</h3>
+<p>Khánh thành và đưa vào sử dụng ngôi thánh đường mới khang trang.</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section id="giole">
+<div class="container glass">
+
+<div class="title">
+<h2>Giờ Thánh Lễ</h2>
+</div>
+
+<div class="mass">
+
+<div class="mass-card">
+<h3>Ngày thường</h3>
+<p>từ 19:00 đến 19:30</p>
+</div>
+
+<div class="mass-card">
+<h3>Chúa nhật sáng</h3>
+<p>từ 7:00 đến 08:00</p>
+</div>
+
+<div class="mass-card">
+<h3>Chúa nhật tối</h3>
+<p>từ 19:00 đến 19:30</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section id="hoidoan">
+<div class="container glass">
+
+<div class="title">
+<h2>Hội đoàn Giáo xứ</h2>
+</div>
+
+<div class="info-grid">
+
+<div class="info-card">
+<h3>✝ Hội Đa Minh</h3>
+<p>Sinh hoạt đạo đức và phục vụ giáo xứ.</p>
+</div>
+
+<div class="info-card">
+<h3>🎵 Ca đoàn</h3>
+<p>Phục vụ các Thánh lễ và nghi thức phụng vụ.</p>
+</div>
+
+<div class="info-card">
+<h3>🔥 Giới trẻ</h3>
+<p>Sinh hoạt và đồng hành cùng người trẻ.</p>
+</div>
+
+<div class="info-card">
+<h3>👦 Thiếu nhi Thánh Thể</h3>
+<p>Giáo dục đức tin cho thiếu nhi.</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section id="hinhanh">
+<div class="container glass">
+
+<div class="title">
+<h2>Thư viện ảnh</h2>
+</div>
+
+<div class="gallery">
+
+<img src="images/church1.jpg">
+<img src="images/church2.jpg">
+<img src="images/church3.webp">
+<img src="images/church4.jpg">
+
+</div>
+
+</div>
+</section>
+
+<section id="lienhe">
+<div class="container glass">
+
+<div class="title">
+<h2>Facebook & Bản đồ</h2>
+</div>
+
+<div class="facebook">
+<a href="https://www.facebook.com/GxHoaAn" target="_blank">
+Truy cập Facebook Giáo xứ
+</a>
+</div>
+
+<br><br>
+
+<div class="map">
+
+<iframe
+src="https://maps.google.com/maps?q=Lo%20Noi%20Phuc%20Hoa%20Bac%20Ninh&t=&z=15&ie=UTF8&iwloc=&output=embed">
+</iframe>
+
+</div>
+
+</div>
+</section>
+
+<footer>
+
+<h3>GIÁO XỨ HÒA AN</h3>
+
+<p>
+Thôn Lò Nồi - Xã Phúc Hòa - Tỉnh Bắc Ninh
+</p>
+
+<br>
+
+<p>
+© 2026 gxhoaan.vn - Giáo phận Bắc Ninh
+</p>
+
+</footer>
+
+</body>
+</html>

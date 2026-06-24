@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giáo Xứ Hòa An</title>
+    
+    <link rel="icon" type="image/jpeg" href="images/church1.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+    <style>
+        /* BIẾN MÀU CƠ BẢN */
+        :root {
+            --bg: #050b16;
+            --bg2: #0b1730;
+            --gold: #ffd76b;
+            --text: #ffffff;
+            --card: rgba(255,255,255,.08);
+            --border: rgba(255,255,255,.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top left, rgba(255,215,107,.15), transparent 30%), linear-gradient(180deg, var(--bg), var(--bg2));
+            color: white;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif; /* Font chữ sang trọng */
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(255,215,107,.2);
+        }
+
+        /* LOADING */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #050b16;
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: 1s;
+        }
+
+        .loader-logo img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            animation: pulse 2s infinite;
+        }
+
+        .loader-text {
+            margin-top: 20px;
+            font-size: 25px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: var(--gold);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 rgba(255, 215, 107, 0.4); }
+            50% { transform: scale(1.1); box-shadow: 0 0 30px rgba(255, 215, 107, 0.8); }
+            100% { transform: scale(1); box-shadow: 0 0 0 rgba(255, 215, 107, 0.4); }
+        }
+
+        /* SAO & CURSOR */
+        #stars {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        #cursor {
+            position: fixed;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: rgba(255,215,107,.4);
+            pointer-events: none;
+            transform: translate(-50%,-50%);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 20px #ffd76b, 0 0 40px #ffd76b;
+            z-index: 999999;
+            transition: width 0.2s, height 0.2s;
+        }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 999;
+            backdrop-filter: blur(18px);
+            background: rgba(0,0,0,.4);
+            border-bottom: 1px solid rgba(255,255,255,.1);
+        }
+
+        .nav {
+            max-width: 1300px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            text-decoration: none;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .logo img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            object-fit: cover;
+            transition: 1s;
+        }
+
+        .logo:hover img {
+            transform: rotate(360deg);
+        }
+
+        .menu {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .menu a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 15px;
+            transition: .3s;
+            font-size: 15px;
+        }
+
+        .menu a:hover {
+            background: rgba(255,215,107,.1);
+            color: var(--gold);
+        }
+        /* NÂNG CẤP THANH MENU HIỆU ỨNG TƯƠNG LAI */
+header {
+    position: fixed;
+    top: 20px; /* Đẩy menu xuống một chút tạo cảm giác lơ lửng */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 95%;
+    max-width: 1300px;
+    z-index: 9999;
+    backdrop-filter: blur(15px);
+    background: rgba(5, 11, 22, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Khi cuộn màn hình xuống -> Tự động thu nhỏ và bám sát viền trên */
+header.sticky {
+    top: 0;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 0;
+    border-bottom: 1px solid rgba(255, 215, 107, 0.2);
+    background: rgba(5, 11, 22, 0.85);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+    padding: 5px 0;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    transition: 0.4s;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-decoration: none;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+.logo img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    object-fit: cover;
+    box-shadow: 0 0 15px rgba(255, 215, 107, 0.3);
+    transition: 0.8s ease-in-out;
+}
+
+.logo:hover img {
+    transform: rotate(360deg) scale(1.1);
+    box-shadow: 0 0 25px var(--gold);
+}
+
+/* Vùng chứa Menu và Thanh trượt thông minh */
+.menu-container {
+    position: relative;
+}
+
+.menu {
+    display: flex;
+    gap: 5px;
+}
+
+.menu-item {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: color 0.4s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.menu-item:hover {
+    color: var(--gold);
+    text-shadow: 0 0 10px rgba(255, 215, 107, 0.5);
+}
+
+/* CÁI ĐÁNG GIÁ NHẤT: Marker (Thanh chạy theo chuột) */
+#marker {
+    position: absolute;
+    bottom: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    border-radius: 2px;
+    box-shadow: 0 0 12px var(--gold), 0 0 20px var(--gold);
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    pointer-events: none;
+    opacity: 0;
+}
+
+/* NÚT ĐIỀU KHIỂN CHO MOBILE MOBILE */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    z-index: 10000;
+}
+
+.menu-toggle span {
+    width: 28px;
+    height: 3px;
+    background-color: white;
+    border-radius: 2px;
+    transition: all 0.4s ease;
+}
+
+/* Hiệu ứng xoay biến gạch ngang thành dấu X */
+.menu-toggle.active span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+    background-color: var(--gold);
+}
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+.menu-toggle.active span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+    background-color: var(--gold);
+}
+
+/* GIAO DIỆN MENU MOBILE TRÀN ĐẸP */
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 75%;
+    height: 100vh;
+    background: rgba(5, 11, 22, 0.98);
+    backdrop-filter: blur(20px);
+    box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    z-index: 9998;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    border-left: 1px solid rgba(255, 215, 107, 0.1);
+}
+
+.mobile-menu.active {
+    right: 0;
+}
+
+.mobile-menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 22px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    transition: 0.3s;
+    opacity: 0;
+    transform: translateX(30px);
+}
+
+.mobile-menu.active a {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Delay hiệu ứng xuất hiện của từng mục trên điện thoại */
+.mobile-menu a:nth-child(1) { transition-delay: 0.1s; }
+.mobile-menu a:nth-child(2) { transition-delay: 0.2s; }
+.mobile-menu a:nth-child(3) { transition-delay: 0.3s; }
+.mobile-menu a:nth-child(4) { transition-delay: 0.4s; }
+.mobile-menu a:nth-child(5) { transition-delay: 0.5s; }
+.mobile-menu a:nth-child(6) { transition-delay: 0.6s; }
+
+.mobile-menu a:hover {
+    color: var(--gold);
+    text-shadow: 0 0 15px var(--gold);
+    transform: scale(1.1);
+}
+
+/* ĐÁP ỨNG ĐIỆN THOẠI TRONG CSS */
+@media(max-width: 992px) {
+    .menu-container { display: none; }
+    .menu-toggle { display: flex; }
+}
+
+        /* HERO SECTION */
+        .hero {
+            height: 100vh;
+            background: url('images/church1.jpg') center/cover;
+            background-attachment: fixed; /* Nâng cấp 4: Parallax */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,.65); /* Làm tối nền để chữ nổi bật hơn */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 20px;
+            animation: fadeUp 1.5s ease;
+        }
+
+        .hero h1 {
+            font-size: 75px;
+            background: linear-gradient(90deg, #fff, #ffd76b, #fff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 4s linear infinite;
+        }
+
+        .hero p {
+            margin-top: 15px;
+            font-size: 20px;
+            opacity: .9;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 35px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #ffb703, #ffd76b);
+            color: #111;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 0 25px rgba(255,215,107,.4);
+            transition: .3s;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255,215,107,.6);
+        }
+
+        .hero-stats {
+            margin-top: 50px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .stat {
+            background: rgba(255,255,255,.08);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,.15);
+            padding: 20px;
+            border-radius: 20px;
+            transition: 0.4s;
+            cursor: pointer;
+        }
+
+        .stat h3 {
+            color: var(--gold);
+            font-size: 35px;
+        }
+
+        /* BỐ CỤC CHUNG CHO CÁC PHẦN */
+        section { padding: 100px 20px; }
+        .container { max-width: 1200px; margin: auto; }
+
+        .glass {
+            background: rgba(255,255,255,.05);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,.1);
+            box-shadow: 0 10px 40px rgba(0,0,0,.3), inset 0 0 20px rgba(255,255,255,.05);
+            border-radius: 30px;
+            padding: 40px;
+            position: relative;
+            transform-style: preserve-3d; /* Cho hiệu ứng Tilt */
+        }
+
+        .title { text-align: center; margin-bottom: 50px; transform: translateZ(30px); }
+        .title h2 { color: var(--gold); font-size: 45px; }
+
+        /* THẺ HỘI ĐOÀN */
+        .card {
+            background: rgba(255,255,255,.05);
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,.05);
+            transition: .4s;
+        }
+        .card:hover {
+            background: rgba(255,255,255,.1);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(255,215,107,.2);
+        }
+        .card h3 { color: var(--gold); margin-bottom: 10px; font-size: 22px; }
+
+        /* THƯ VIỆN ẢNH */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .gallery-grid img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: .5s;
+        }
+        .gallery-grid img:hover {
+            transform: scale(1.05) rotate(1deg);
+            box-shadow: 0 20px 50px rgba(0,0,0,.5);
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050b16; }
+        ::-webkit-scrollbar-thumb { background: #ffd76b; border-radius: 999px; }
+
+        /* ANIMATIONS */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+
+        /* NÚT LÊN ĐẦU TRANG */
+        #topBtn {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: 50px;
+            height: 50px;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            background: var(--gold);
+            color: black;
+            font-size: 24px;
+            border-radius: 50%;
+            text-decoration: none;
+            box-shadow: 0 0 20px rgba(255,215,107,.5);
+            z-index: 999;
+            transition: 0.3s;
+        }
+        #topBtn:hover { transform: scale(1.1); background: #fff; }
+
+        @media(max-width: 768px) {
+            .hero h1 { font-size: 45px; }
+            .hero-stats { grid-template-columns: 1fr 1fr; }
+            .nav { flex-direction: column; }
+            .menu { justify-content: center; margin-top: 15px;}
+        }
+        /* LIGHTBOX HIỆU ỨNG PHÓNG TO ẢN */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.95);
+    display: none; /* Mặc định ẩn */
+    justify-content: center;
+    align-items: center;
+    z-index: 999999;
+    cursor: zoom-out;
+    backdrop-filter: blur(10px);
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 0 40px rgba(255, 215, 107, 0.4);
+    animation: zoomIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.close-lightbox {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    color: var(--gold);
+    font-size: 50px;
+    font-family: sans-serif;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close-lightbox:hover {
+    color: white;
+    transform: scale(1.2);
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="loader-logo"><img src="images/church1.jpg" alt="logo" onerror="this.src='https://via.placeholder.com/100/333/ffd76b?text=GX'"></div>
+        <div class="loader-text">GIÁO XỨ HÒA AN</div>
+    </div>
+
+    <div id="cursor"></div>
+    <canvas id="stars"></canvas>
+
+    <header id="mainHeader">
+    <div class="nav">
+        <a href="#" class="logo">
+            <img src="images/church1.jpg" onerror="this.src='https://via.placeholder.com/45/333/ffd76b?text=GX'">
+            <span>GX HÒA AN</span>
+        </a>
+        
+        <div class="menu-container">
+            <div class="menu">
+                <a href="#gioithieu" class="menu-item">Giới thiệu</a>
+                <a href="#lichsu" class="menu-item">Lược sử</a>
+                <a href="#giole" class="menu-item">Giờ lễ</a>
+                <a href="#hoidoan" class="menu-item">Hội đoàn</a>
+                <a href="#hinhanh" class="menu-item">Hình ảnh</a>
+                <a href="#lienhe" class="menu-item">Liên hệ</a>
+                <a href="./index1.html">web cũ</a>
+            </div>
+            <div id="marker"></div>
+        </div>
+
+        <div class="menu-toggle" id="mobileMenuBtn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+    <a href="#gioithieu">Giới thiệu</a>
+    <a href="#lichsu">Lược sử</a>
+    <a href="#giole">Giờ lễ</a>
+    <a href="#hoidoan">Hội đoàn</a>
+    <a href="#hinhanh">Hình ảnh</a>
+    <a href="#lienhe">Liên hệ</a>
+</div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>GIÁO XỨ HÒA AN</h1>
+            <p>Thôn Lò Nồi – Xã Phúc Hòa – Tỉnh Bắc Ninh</p>
+            <a href="#gioithieu" class="hero-btn">Khám phá giáo xứ</a>
+            
+            <div class="hero-stats">
+                <div class="stat">
+                    <h3>820</h3>
+                    <p>Giáo dân</p>
+                </div>
+                <div class="stat">
+                    <h3>182</h3>
+                    <p>Hộ gia đình</p>
+                </div>
+                <div class="stat">
+                    <h3>2025</h3>
+                    <p>Khánh thành</p>
+                </div>
+                <div class="stat" style="cursor: default;">
+                    <h3>Bắc Ninh</h3>
+                    <p>Giáo phận</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gioithieu">
+        <div class="container glass">
+            <div class="title"><h2>Giới Thiệu Giáo Xứ</h2></div>
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:40px; align-items:center; transform: translateZ(20px);">
+                <img src="images/church1.jpg" onerror="this.src='https://via.placeholder.com/500x400/333/ffd76b?text=Anh+nha+tho'" style="width:100%; border-radius:25px; box-shadow:0 15px 40px rgba(0,0,0,.4);">
+                <div style="font-size: 18px;">
+                    <p style="line-height:1.8; margin-bottom: 15px;">Giáo xứ Hòa An thuộc Giáo phận Bắc Ninh, tọa lạc tại thôn Lò Nồi, xã Phúc Hòa.</p>
+                    <p style="line-height:1.8; margin-bottom: 15px;">Bổn mạng của giáo xứ là <strong>Thánh Giuse Thợ</strong>.</p>
+                    <p style="line-height:1.8; margin-bottom: 15px;">Hiện nay giáo xứ do <strong>Cha Gioan Lê Quang Vinh</strong> coi sóc mục vụ.</p>
+                    <p style="line-height:1.8;">Cộng đoàn có khoảng <strong>820 giáo dân</strong> thuộc <strong>182 hộ gia đình</strong>.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="lichsu">
+        <div class="container glass">
+            <div class="title"><h2>Lược Sử Hình Thành</h2></div>
+            <div style="max-width:800px; margin:auto; border-left:3px solid #ffd76b; padding-left:30px; transform: translateZ(20px);">
+                <div class="card" style="margin-bottom:20px; text-align: left;">
+                    <h3 style="color:#ffd76b">1973</h3>
+                    <p>Giáo xứ Hòa An được hình thành và phát triển cộng đoàn đức tin.</p>
+                </div>
+                <div class="card" style="margin-bottom:20px; text-align: left;">
+                    <h3 style="color:#ffd76b">2003</h3>
+                    <p>Nhà thờ ban đầu còn đơn sơ và thô sơ.</p>
+                </div>
+                <div class="card" style="margin-bottom:20px; text-align: left;">
+                    <h3 style="color:#ffd76b">2012</h3>
+                    <p>Cha Ngô Xuân Tin về sửa chữa và mở rộng nhà thờ.</p>
+                </div>
+                <div class="card" style="margin-bottom:20px; text-align: left;">
+                    <h3 style="color:#ffd76b">Đầu năm 2022</h3>
+                    <p>Tiếp tục xây dựng và nâng cấp cơ sở vật chất giáo xứ.</p>
+                </div>
+                <div class="card" style="background:linear-gradient(135deg,rgba(255,183,3,.2),rgba(255,215,107,.1)); text-align: left;">
+                    <h3 style="color:#ffd76b">Tháng 11/2025</h3>
+                    <p>Khánh thành ngôi thánh đường mới, khang trang và hiện đại.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="giole">
+        <div class="container glass">
+            <div class="title"><h2>Giờ Thánh Lễ</h2></div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; transform: translateZ(20px);">
+                <div class="card">
+                    <h3>Ngày Thường</h3><p>19:00 - 19:30</p>
+                </div>
+                <div class="card">
+                    <h3>Chúa Nhật Sáng</h3><p>07:00 - 08:00</p>
+                </div>
+                <div class="card">
+                    <h3>Chúa Nhật Tối</h3><p>19:00 - 19:30</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="hoidoan">
+        <div class="container glass">
+            <div class="title"><h2>Hội Đoàn Giáo Xứ</h2></div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; transform: translateZ(20px);">
+                <div class="card"><h3>✝ Hội Đa Minh</h3><p>Sinh hoạt đạo đức và phục vụ giáo xứ.</p></div>
+                <div class="card"><h3>🎵 Ca Đoàn</h3><p>Phục vụ các Thánh lễ và phụng vụ.</p></div>
+                <div class="card"><h3>🔥 Giới Trẻ</h3><p>Đồng hành cùng người trẻ trong đức tin.</p></div>
+                <div class="card" src="https://www.facebook.com/profile.php?id=100091642458006"><h3>👦 TNTT</h3><p>Giáo dục đức tin cho thiếu nhi.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="hinhanh">
+        <div class="container glass">
+            <div class="title"><h2>Thư Viện Ảnh</h2></div>
+            <div class="gallery-grid" style="transform: translateZ(20px);">
+    <img src="images/church1.jpg" onerror="this.src='https://via.placeholder.com/300x260/333/ffd76b?text=Anh1'">
+    
+    <div style="border-radius: 20px; overflow: hidden; box-shadow: 0 15px 40px rgba(0,0,0,.4); height: 260px; position: relative;">
+        <iframe 
+            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" 
+            src="https://www.youtube.com/embed/Vvy2Bc4pd2s" 
+            title="HIGH LIGHT giáo xứ Hòa An 07-08/11/2025" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+        </iframe>
+    </div>
+    <img src="images/church2.jpg" onerror="this.src='https://via.placeholder.com/300x260/333/ffd76b?text=Anh2'">
+    <img src="images/church3.webp" onerror="this.src='https://via.placeholder.com/300x260/333/ffd76b?text=Anh3'">
+    <img src="images/church4.jpg" onerror="this.src='https://via.placeholder.com/300x260/333/ffd76b?text=Anh4'">
+</div>
+        </div>
+    </section>
+
+    <section id="lienhe">
+        <div class="container glass">
+            <div class="title"><h2>Liên Hệ</h2></div>
+            <div style="text-align:center; transform: translateZ(20px);">
+                <a href="https://www.facebook.com/GxHoaAn" target="_blank" style="display:inline-block; padding:15px 30px; background:#1877f2; color:white; text-decoration:none; border-radius:999px; font-weight:600; margin-bottom: 40px; box-shadow: 0 10px 20px rgba(24, 119, 242, 0.3); transition: 0.3s;">
+                    📘 Facebook Giáo Xứ
+                </a>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14885.340050800732!2d106.0121118!3d21.1390509!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31350a417e2e34bd%3A0xb1fc37f8ed61df95!2zUGjDumMgSMOyYSwgVMOibiBZw6puLCBC4bBAYyBHaWFuZw!5e0!3m2!1svi!2s!4v1700000000000!5m2!1svi!2s" style="width:100%; height:400px; border:none; border-radius:25px;"></iframe>
+            </div>
+        </div>
+    </section>
+<div id="lightbox" class="lightbox" onclick="this.style.display='none'">
+    <span class="close-lightbox">&times;</span>
+    <img id="lightbox-img" src="">
+</div>
+    <footer style="padding:40px 20px; text-align:center; border-top:1px solid rgba(255,255,255,.1); font-family: 'Playfair Display', serif;">
+        <h2 style="color:#ffd76b; font-size: 28px; margin-bottom: 10px;">GIÁO XỨ HÒA AN</h2>
+        <p style="opacity: 0.8; font-family: 'Inter', sans-serif;">Thôn Lò Nồi - Xã Phúc Hòa - Tỉnh Bắc Ninh</p>
+        <p style="opacity: 0.5; font-size: 14px; margin-top: 15px; font-family: 'Inter', sans-serif;">© 2026 gxhoaan.vn</p>
+    </footer>
+
+    <a href="#" id="topBtn">↑</a>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <script>
+        /* LOADING */
+        window.addEventListener("load", () => {
+            setTimeout(() => {
+                document.getElementById("loader").style.opacity = "0";
+                setTimeout(() => { document.getElementById("loader").remove(); }, 1000);
+            }, 1200);
+        });
+
+        /* KÍCH HOẠT 3D TILT (Nâng cấp 2) */
+        VanillaTilt.init(document.querySelectorAll(".glass, .stat"), {
+            max: 5, speed: 400, glare: true, "max-glare": 0.1
+        });
+
+        /* CURSOR */
+        const cursor = document.getElementById("cursor");
+        document.addEventListener("mousemove", e => {
+            cursor.style.left = e.clientX + "px";
+            cursor.style.top = e.clientY + "px";
+        });
+        document.addEventListener("mousedown", () => cursor.style.transform = "translate(-50%, -50%) scale(0.8)");
+        document.addEventListener("mouseup", () => cursor.style.transform = "translate(-50%, -50%) scale(1)");
+
+        /* BẦU TRỜI SAO TƯƠNG TÁC (Nâng cấp 3) */
+        const canvas = document.getElementById("stars");
+        const ctx = canvas.getContext("2d");
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        let stars = [];
+        for (let i = 0; i < 150; i++) {
+            stars.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 1.5,
+                s: Math.random() * 0.5 + 0.1
+            });
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Vẽ sao và di chuyển lên
+            stars.forEach(star => {
+                ctx.fillStyle = "white";
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+                ctx.fill();
+                star.y -= star.s;
+                
+                if (star.y < 0) {
+                    star.y = canvas.height;
+                    star.x = Math.random() * canvas.width;
+                }
+            });
+
+            // Vẽ lưới các vì sao
+            for (let i = 0; i < stars.length; i++) {
+                for (let j = i + 1; j < stars.length; j++) {
+                    let dx = stars[i].x - stars[j].x;
+                    let dy = stars[i].y - stars[j].y;
+                    let dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < 100) {
+                        ctx.strokeStyle = `rgba(255, 215, 107, ${1 - dist/100})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(stars[i].x, stars[i].y);
+                        ctx.lineTo(stars[j].x, stars[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        /* HIỆU ỨNG CHẠY SỐ (COUNTERS) */
+        const counters = document.querySelectorAll("h3");
+        counters.forEach(counter => {
+            const target = parseInt(counter.innerText);
+            if (!isNaN(target)) {
+                let count = 0;
+                const speed = target / 100;
+                const update = () => {
+                    count += speed;
+                    if (count < target) {
+                        counter.innerText = Math.floor(count);
+                        requestAnimationFrame(update);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                update();
+            }
+        });
+
+        /* SCROLL OBSERVER (HIỆU ỨNG HIỆN RA KHI CUỘN) */
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                    observer.unobserve(entry.target); // Chỉ chạy 1 lần
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll("section:not(.hero)").forEach(sec => {
+            sec.style.opacity = "0";
+            sec.style.transform = "translateY(60px)";
+            sec.style.transition = "1s ease-out";
+            observer.observe(sec);
+        });
+
+        /* NÚT LÊN ĐẦU TRANG */
+        const topBtn = document.getElementById("topBtn");
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > 500) {
+                topBtn.style.display = "flex";
+            } else {
+                topBtn.style.display = "none";
+            }
+        });
+        /* KÍCH HOẠT LIGHTBOX KHI CLICK VÀO ẢNH */
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const galleryImages = document.querySelectorAll('.gallery-grid img');
+
+galleryImages.forEach(img => {
+    img.addEventListener('click', function() {
+        lightbox.style.display = 'flex';
+        lightboxImg.src = this.src; // Lấy link ảnh được click đưa vào lightbox
+    });
+});
+/* SỰ KIỆN CUỘN TRANG THU NHỎ MENU (STICKY SHRINK) */
+const header = document.getElementById("mainHeader");
+window.addEventListener("scroll", () => {
+    if (window.scrollY > 50) {
+        header.classList.add("sticky");
+    } else {
+        header.classList.remove("sticky");
+    }
+});
+
+/* HIỆU ỨNG SLIDING INDICATOR (THANH CHẠY THEO CHUỘT) */
+const marker = document.getElementById("marker");
+const items = document.querySelectorAll(".menu-item");
+
+function moveMarker(target) {
+    marker.style.left = target.offsetLeft + "px";
+    marker.style.width = target.offsetWidth + "px";
+    marker.style.opacity = "1";
+}
+
+items.forEach(item => {
+    // Khi di chuột vào mục nào -> Thanh sáng trượt tới mục đó
+    item.addEventListener("mouseenter", (e) => {
+        moveMarker(e.target);
+    });
+    
+    // Khi nhấn click -> Đóng menu mobile nếu đang mở
+    item.addEventListener("click", () => {
+        mobileMenuBtn.classList.remove("active");
+        mobileMenu.classList.remove("active");
+    });
+});
+
+// Khi rê chuột ra khỏi toàn bộ vùng menu -> Thanh sáng ẩn đi
+document.querySelector(".menu").addEventListener("mouseleave", () => {
+    marker.style.opacity = "0";
+});
+
+/* ĐÓNG MỞ MENU TRÊN ĐIỆN THOẠI (MOBILE TOGGLE) */
+const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+const mobileLinks = document.querySelectorAll(".mobile-menu a");
+
+mobileMenuBtn.addEventListener("click", () => {
+    mobileMenuBtn.classList.toggle("active");
+    mobileMenu.classList.toggle("active");
+});
+
+// Tự động đóng menu sau khi bấm chọn link trên điện thoại
+mobileLinks.forEach(link => {
+    link.addEventListener("click", () => {
+        mobileMenuBtn.classList.remove("active");
+        mobileMenu.classList.remove("active");
+    });
+});
+    </script>
+</body>
+</html>
